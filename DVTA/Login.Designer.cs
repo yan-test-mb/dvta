@@ -1,4 +1,6 @@
-﻿namespace DVTA
+﻿// Copyright (c) 2026 Cass
+
+namespace DVTA
 {
     partial class Login
     {
@@ -29,71 +31,71 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Login));
-            this.lgnusername = new System.Windows.Forms.Label();
-            this.txtLgnUsername = new System.Windows.Forms.TextBox();
-            this.lgnpassword = new System.Windows.Forms.Label();
-            this.txtLgnPass = new System.Windows.Forms.TextBox();
-            this.btnlogin = new System.Windows.Forms.Button();
-            this.btnregister = new System.Windows.Forms.Button();
+            this.loginUsernameLabel = new System.Windows.Forms.Label();
+            this.loginUsernameTextBox = new System.Windows.Forms.TextBox();
+            this.loginPasswordLabel = new System.Windows.Forms.Label();
+            this.loginPasswordTextBox = new System.Windows.Forms.TextBox();
+            this.loginButton = new System.Windows.Forms.Button();
+            this.registerButton = new System.Windows.Forms.Button();
             this.label3 = new System.Windows.Forms.Label();
-            this.configserver = new System.Windows.Forms.Button();
-            this.servertext = new System.Windows.Forms.TextBox();
+            this.configureServerButton = new System.Windows.Forms.Button();
+            this.serverAddressTextBox = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
-            // lgnusername
+            // loginUsernameLabel
             // 
-            this.lgnusername.AutoSize = true;
-            this.lgnusername.Location = new System.Drawing.Point(133, 88);
-            this.lgnusername.Name = "lgnusername";
-            this.lgnusername.Size = new System.Drawing.Size(55, 13);
-            this.lgnusername.TabIndex = 0;
-            this.lgnusername.Text = "Username";
-            this.lgnusername.Click += new System.EventHandler(this.label1_Click);
+            this.loginUsernameLabel.AutoSize = true;
+            this.loginUsernameLabel.Location = new System.Drawing.Point(133, 88);
+            this.loginUsernameLabel.Name = "loginUsernameLabel";
+            this.loginUsernameLabel.Size = new System.Drawing.Size(55, 13);
+            this.loginUsernameLabel.TabIndex = 0;
+            this.loginUsernameLabel.Text = "Username";
+            this.loginUsernameLabel.Click += new System.EventHandler(this.label1_Click);
             // 
-            // txtLgnUsername
+            // loginUsernameTextBox
             // 
-            this.txtLgnUsername.Location = new System.Drawing.Point(225, 88);
-            this.txtLgnUsername.Name = "txtLgnUsername";
-            this.txtLgnUsername.Size = new System.Drawing.Size(154, 20);
-            this.txtLgnUsername.TabIndex = 1;
-            this.txtLgnUsername.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.loginUsernameTextBox.Location = new System.Drawing.Point(225, 88);
+            this.loginUsernameTextBox.Name = "loginUsernameTextBox";
+            this.loginUsernameTextBox.Size = new System.Drawing.Size(154, 20);
+            this.loginUsernameTextBox.TabIndex = 1;
+            this.loginUsernameTextBox.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // lgnpassword
+            // loginPasswordLabel
             // 
-            this.lgnpassword.AutoSize = true;
-            this.lgnpassword.Location = new System.Drawing.Point(133, 135);
-            this.lgnpassword.Name = "lgnpassword";
-            this.lgnpassword.Size = new System.Drawing.Size(53, 13);
-            this.lgnpassword.TabIndex = 2;
-            this.lgnpassword.Text = "Password";
+            this.loginPasswordLabel.AutoSize = true;
+            this.loginPasswordLabel.Location = new System.Drawing.Point(133, 135);
+            this.loginPasswordLabel.Name = "loginPasswordLabel";
+            this.loginPasswordLabel.Size = new System.Drawing.Size(53, 13);
+            this.loginPasswordLabel.TabIndex = 2;
+            this.loginPasswordLabel.Text = "Password";
             // 
-            // txtLgnPass
+            // loginPasswordTextBox
             // 
-            this.txtLgnPass.Location = new System.Drawing.Point(225, 135);
-            this.txtLgnPass.Name = "txtLgnPass";
-            this.txtLgnPass.Size = new System.Drawing.Size(154, 20);
-            this.txtLgnPass.TabIndex = 3;
-            this.txtLgnPass.UseSystemPasswordChar = true;
+            this.loginPasswordTextBox.Location = new System.Drawing.Point(225, 135);
+            this.loginPasswordTextBox.Name = "loginPasswordTextBox";
+            this.loginPasswordTextBox.Size = new System.Drawing.Size(154, 20);
+            this.loginPasswordTextBox.TabIndex = 3;
+            this.loginPasswordTextBox.UseSystemPasswordChar = true;
             // 
-            // btnlogin
+            // loginButton
             // 
-            this.btnlogin.Location = new System.Drawing.Point(225, 206);
-            this.btnlogin.Name = "btnlogin";
-            this.btnlogin.Size = new System.Drawing.Size(75, 23);
-            this.btnlogin.TabIndex = 4;
-            this.btnlogin.Text = "Login";
-            this.btnlogin.UseVisualStyleBackColor = true;
-            this.btnlogin.Click += new System.EventHandler(this.btnLogin_Click);
+            this.loginButton.Location = new System.Drawing.Point(225, 206);
+            this.loginButton.Name = "loginButton";
+            this.loginButton.Size = new System.Drawing.Size(75, 23);
+            this.loginButton.TabIndex = 4;
+            this.loginButton.Text = "Login";
+            this.loginButton.UseVisualStyleBackColor = true;
+            this.loginButton.Click += new System.EventHandler(this.loginButton_Click);
             // 
-            // btnregister
+            // registerButton
             // 
-            this.btnregister.Location = new System.Drawing.Point(134, 248);
-            this.btnregister.Name = "btnregister";
-            this.btnregister.Size = new System.Drawing.Size(245, 23);
-            this.btnregister.TabIndex = 5;
-            this.btnregister.Text = "Dont have an account yet? Register Here";
-            this.btnregister.UseVisualStyleBackColor = true;
-            this.btnregister.Click += new System.EventHandler(this.btnlgnregister);
+            this.registerButton.Location = new System.Drawing.Point(134, 248);
+            this.registerButton.Name = "registerButton";
+            this.registerButton.Size = new System.Drawing.Size(245, 23);
+            this.registerButton.TabIndex = 5;
+            this.registerButton.Text = "Dont have an account yet? Register Here";
+            this.registerButton.UseVisualStyleBackColor = true;
+            this.registerButton.Click += new System.EventHandler(this.registerButton_Click);
             // 
             // label3
             // 
@@ -105,25 +107,25 @@
             this.label3.TabIndex = 6;
             this.label3.Text = "Login Here";
             // 
-            // configserver
+            // configureServerButton
             // 
-            this.configserver.Enabled = false;
-            this.configserver.Location = new System.Drawing.Point(255, 363);
-            this.configserver.Name = "configserver";
-            this.configserver.Size = new System.Drawing.Size(191, 23);
-            this.configserver.TabIndex = 7;
-            this.configserver.Text = "Configure Server";
-            this.configserver.UseVisualStyleBackColor = true;
-            this.configserver.Click += new System.EventHandler(this.button1_Click);
+            this.configureServerButton.Enabled = false;
+            this.configureServerButton.Location = new System.Drawing.Point(255, 363);
+            this.configureServerButton.Name = "configureServerButton";
+            this.configureServerButton.Size = new System.Drawing.Size(191, 23);
+            this.configureServerButton.TabIndex = 7;
+            this.configureServerButton.Text = "Configure Server";
+            this.configureServerButton.UseVisualStyleBackColor = true;
+            this.configureServerButton.Click += new System.EventHandler(this.button1_Click);
             // 
-            // servertext
+            // serverAddressTextBox
             // 
-            this.servertext.BackColor = System.Drawing.SystemColors.ScrollBar;
-            this.servertext.Location = new System.Drawing.Point(90, 364);
-            this.servertext.Name = "servertext";
-            this.servertext.Size = new System.Drawing.Size(159, 20);
-            this.servertext.TabIndex = 8;
-            this.servertext.TextChanged += new System.EventHandler(this.textBox1_TextChanged_1);
+            this.serverAddressTextBox.BackColor = System.Drawing.SystemColors.ScrollBar;
+            this.serverAddressTextBox.Location = new System.Drawing.Point(90, 364);
+            this.serverAddressTextBox.Name = "serverAddressTextBox";
+            this.serverAddressTextBox.Size = new System.Drawing.Size(159, 20);
+            this.serverAddressTextBox.TabIndex = 8;
+            this.serverAddressTextBox.TextChanged += new System.EventHandler(this.textBox1_TextChanged_1);
             // 
             // Login
             // 
@@ -131,15 +133,15 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(526, 399);
-            this.Controls.Add(this.servertext);
-            this.Controls.Add(this.configserver);
+            this.Controls.Add(this.serverAddressTextBox);
+            this.Controls.Add(this.configureServerButton);
             this.Controls.Add(this.label3);
-            this.Controls.Add(this.btnregister);
-            this.Controls.Add(this.btnlogin);
-            this.Controls.Add(this.txtLgnPass);
-            this.Controls.Add(this.lgnpassword);
-            this.Controls.Add(this.txtLgnUsername);
-            this.Controls.Add(this.lgnusername);
+            this.Controls.Add(this.registerButton);
+            this.Controls.Add(this.loginButton);
+            this.Controls.Add(this.loginPasswordTextBox);
+            this.Controls.Add(this.loginPasswordLabel);
+            this.Controls.Add(this.loginUsernameTextBox);
+            this.Controls.Add(this.loginUsernameLabel);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Login";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -147,19 +149,18 @@
             this.Load += new System.EventHandler(this.Login_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion
 
-        private System.Windows.Forms.Label lgnusername;
-        private System.Windows.Forms.TextBox txtLgnUsername;
-        private System.Windows.Forms.Label lgnpassword;
-        private System.Windows.Forms.TextBox txtLgnPass;
-        private System.Windows.Forms.Button btnlogin;
-        private System.Windows.Forms.Button btnregister;
+        private System.Windows.Forms.Label loginUsernameLabel;
+        private System.Windows.Forms.TextBox loginUsernameTextBox;
+        private System.Windows.Forms.Label loginPasswordLabel;
+        private System.Windows.Forms.TextBox loginPasswordTextBox;
+        private System.Windows.Forms.Button loginButton;
+        private System.Windows.Forms.Button registerButton;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button configserver;
-        private System.Windows.Forms.TextBox servertext;
+        private System.Windows.Forms.Button configureServerButton;
+        private System.Windows.Forms.TextBox serverAddressTextBox;
     }
 }

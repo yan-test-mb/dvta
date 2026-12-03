@@ -1,4 +1,6 @@
-﻿using System;
+﻿// Copyright (c) 2026 Cass
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -18,25 +20,27 @@ namespace DVTA
 {
     public partial class Login : Form
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Login"/> form, checks debugger attachment, and updates server configuration controls.
+        /// Inputs: none.
+        /// </summary>
+        /// <returns>None (constructor); initializes the form instance.</returns>
         public Login()
         {
             InitializeComponent();
-            
 
             if (IsBeingDebugged())
             {
-                    System.Environment.Exit(1);
+                System.Environment.Exit(1);
             }
 
-            if(isServerConfigured())
+            if (isServerConfigured())
             {
-                 
                 MessageBox.Show("This application is usable only after configuring the server");
-                
             }
             else
             {
-                configserver.Enabled = false;
+                configureServerButton.Enabled = false;
             }
         }
 
@@ -57,137 +61,125 @@ namespace DVTA
             }
         }
 
-
-        private void label1_Click(object sender, EventArgs e)
+        private void label1_Click(object sender, EventArgs eventArgs)
         {
 
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+        private void loginButton_Click(object sender, EventArgs eventArgs)
         {
-            String username = txtLgnUsername.Text.Trim();
-            String password = txtLgnPass.Text.Trim();
+            String username = loginUsernameTextBox.Text.Trim();
+            String password = loginPasswordTextBox.Text.Trim();
             if (username == string.Empty || password == string.Empty)
             {
                 MessageBox.Show("Please enter all the fields!");
                 return;
             }
 
-            DBAccessClass db = new DBAccessClass();
+            DBAccessClass databaseAccess = new DBAccessClass();
 
-            db.openConnection();
+            databaseAccess.openConnection();
 
-           SqlDataReader data = db.checkLogin(username,password);
-           if (data.HasRows)
-           {
-               String user;
-               String pass;
-               String email;
-               int isadmin=0;
+            SqlDataReader loginReader = databaseAccess.checkLogin(username, password);
+            if (loginReader.HasRows)
+            {
+                String user;
+                String userPassword;
+                String email;
+                int isAdmin = 0;
 
-              /* Microsoft.Win32.RegistryKey myRegKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("Details");
-               String uname = (String)myRegKey.GetValue("username", null);
-               String pass = (String)myRegKey.GetValue("password", null);*/
+                while (loginReader.Read())
+                {
+                    user = loginReader.GetString(1);
+                    userPassword = loginReader.GetString(2);
+                    email = loginReader.GetString(3);
+                    isAdmin = (int)loginReader.GetValue(4);
 
-               while (data.Read())
-               {
-                   user = data.GetString(1);
-                   pass = data.GetString(2);
-                   email = data.GetString(3);
-                   isadmin = (int) data.GetValue(4);
+                    if (user != "admin")
+                    {
+                        Microsoft.Win32.RegistryKey registryKey;
+                        registryKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
+                        registryKey.SetValue("username", user);
+                        registryKey.SetValue("password", userPassword);
+                        registryKey.SetValue("email", email);
+                        registryKey.SetValue("isLoggedIn", "true");
+                        registryKey.Close();
+                    }
+                }
+                loginUsernameTextBox.Text = "";
+                loginPasswordTextBox.Text = "";
 
-                   if (user != "admin")
-                   {
-                       Microsoft.Win32.RegistryKey key;
-                       key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
-                       key.SetValue("username", user);
-                       key.SetValue("password", pass);
-                       key.SetValue("email", email);
-                       key.SetValue("isLoggedIn", "true");
-                       key.Close();
-                   }
-               }
-               txtLgnUsername.Text = "";
-               txtLgnPass.Text = "";
+                // redirecting to main screen
+                if (isAdmin != 1)
+                {
+                    this.Close();
+                    Main mainForm = new Main();
+                    mainForm.ShowDialog();
+                    Application.Exit();
+                }
+                else
+                {
+                    this.Hide();
+                    Admin adminForm = new Admin();
+                    adminForm.ShowDialog();
+                    Application.Exit();
+                }
 
-               //redirecting to main screen
-
-               if(isadmin != 1)
-               {
-                   this.Close();
-                   Main main = new Main();
-                   main.ShowDialog();
-                   Application.Exit();
-               }
-               else
-               {                
-                   this.Hide();
-                   Admin admin = new Admin();
-                   admin.ShowDialog();
-                   Application.Exit();
-               }
-
-               return;
-               
-           }
-           else
-           {
-             
-               MessageBox.Show("Invalid Login");
-               txtLgnUsername.Text = "";
-               txtLgnPass.Text = "";
-
-           }
-            db.closeConnection();
-
+                return;
+            }
+            else
+            {
+                MessageBox.Show("Invalid Login");
+                loginUsernameTextBox.Text = "";
+                loginPasswordTextBox.Text = "";
+            }
+            databaseAccess.closeConnection();
         }
 
-        private void textBox1_TextChanged(object sender, EventArgs e)
+        private void textBox1_TextChanged(object sender, EventArgs eventArgs)
         {
 
         }
 
-        private void btnlgnregister(object sender, EventArgs e)
+        private void registerButton_Click(object sender, EventArgs eventArgs)
         {
             this.Hide();
-            Register reg = new Register();
-            reg.ShowDialog();
+            Register registerForm = new Register();
+            registerForm.ShowDialog();
             Application.Exit();
+        }
+
+        private void Login_Load(object sender, EventArgs eventArgs)
+        {
 
         }
 
-        private void Login_Load(object sender, EventArgs e)
+        private void button1_Click(object sender, EventArgs eventArgs)
         {
-            
-        }
+            string serverAddress = serverAddressTextBox.Text;
+            string databaseServer = serverAddress + "\\SQLEXPRESS";
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            string serverip = servertext.Text;
-            string dbserver = serverip + "\\SQLEXPRESS";
-           
-
-            var config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            //update dbserver
-            var entry1 = config.AppSettings.Settings["DBSERVER"];
-            if (entry1 == null)
-                config.AppSettings.Settings.Add("DBSERVER", dbserver);
+            var configuration = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+            // update database server
+            var databaseServerEntry = configuration.AppSettings.Settings["DBSERVER"];
+            if (databaseServerEntry == null)
+                configuration.AppSettings.Settings.Add("DBSERVER", databaseServer);
             else
-                config.AppSettings.Settings["DBSERVER"].Value = dbserver;
+                configuration.AppSettings.Settings["DBSERVER"].Value = databaseServer;
 
-            //update ftp server
-            var entry2 = config.AppSettings.Settings["FTPSERVER"];
-            if (entry2 == null)
-                config.AppSettings.Settings.Add("FTPSERVER", serverip);
+            // update FTP server
+            var ftpServerEntry = configuration.AppSettings.Settings["FTPSERVER"];
+            if (ftpServerEntry == null)
+                configuration.AppSettings.Settings.Add("FTPSERVER", serverAddress);
             else
-                config.AppSettings.Settings["FTPSERVER"].Value = serverip;
+                configuration.AppSettings.Settings["FTPSERVER"].Value = serverAddress;
 
-            config.Save(ConfigurationSaveMode.Modified);
-            servertext.Text = "";
+            configuration.Save(ConfigurationSaveMode.Modified);
+            serverAddressTextBox.Text = "";
             MessageBox.Show("Server successfully configured");
         }
 
-        private void textBox1_TextChanged_1(object sender, EventArgs e)
+        private void textBox1_TextChanged_1(object sender, EventArgs eventArgs)
         {
 
         }

@@ -1,4 +1,6 @@
-﻿using System;
+﻿// Copyright (c) 2026 Cass
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,88 +10,87 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using DBAccess;
+
 namespace DVTA
 {
     public partial class addExpenses : Form
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="addExpenses"/> form and its UI controls.
+        /// Inputs: none.
+        /// </summary>
+        /// <returns>None (constructor); initializes the form instance.</returns>
         public addExpenses()
         {
             InitializeComponent();
         }
 
-        private void label3_Click(object sender, EventArgs e)
+        private void label3_Click(object sender, EventArgs eventArgs)
         {
 
         }
 
-        private void textDate_ValueChanged(object sender, EventArgs e)
+        private void textDate_ValueChanged(object sender, EventArgs eventArgs)
         {
 
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private void saveButton_Click(object sender, EventArgs eventArgs)
         {
+            Microsoft.Win32.RegistryKey registryKey;
+            registryKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
 
-            Microsoft.Win32.RegistryKey key;
-            key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
+            String email = (string)registryKey.GetValue("email", "null");
 
-            String email = (string)key.GetValue("email", "null");
-
-            String dat = textDate.Text.Trim();
+            String expenseDate = textDate.Text.Trim();
             String item = textItem.Text.Trim();
             String price = textPrice.Text.Trim();
             DateTime now = DateTime.Now;
             String time = now.ToString("T");
-    
-            if (dat== string.Empty || item == string.Empty ||price== string.Empty || email == string.Empty || time == string.Empty)
+
+            if (expenseDate == string.Empty || item == string.Empty || price == string.Empty || email == string.Empty || time == string.Empty)
             {
                 MessageBox.Show("Please enter all the fields!");
                 return;
             }
             else
             {
-                    DBAccessClass db = new DBAccessClass();
-                    
-                    db.openConnection();
+                DBAccessClass databaseAccess = new DBAccessClass();
 
-                    //Read system time and insert it into the database
+                databaseAccess.openConnection();
 
-                    if(db.addExpenses(dat,item,price,email,time))
-                    {
-                        textDate.Text = "";
-                        textItem.Text = "";
-                        textPrice.Text="";
-                        time = "";
-                   
-                        MessageBox.Show("Data saved succesfully");
-                    }
-                    else
-                    {
-                        MessageBox.Show("Failed");
-                    }
-                    
-                    db.closeConnection();
+                // Read system time and insert it into the database
+                if (databaseAccess.addExpenses(expenseDate, item, price, email, time))
+                {
+                    textDate.Text = "";
+                    textItem.Text = "";
+                    textPrice.Text = "";
+                    time = "";
 
+                    MessageBox.Show("Data saved succesfully");
                 }
-                
-            }
-       
-        public  string Dat { get; set; }
+                else
+                {
+                    MessageBox.Show("Failed");
+                }
 
-        private void Cancel_Click(object sender, EventArgs e)
-        {
-            this.Hide();
-            
+                databaseAccess.closeConnection();
+            }
         }
 
-        private void textPrice_TextChanged(object sender, EventArgs e)
+        /// <summary>
+        /// Gets or sets the selected expense date string.
+        /// </summary>
+        public string ExpenseDate { get; set; }
+
+        private void Cancel_Click(object sender, EventArgs eventArgs)
+        {
+            this.Hide();
+        }
+
+        private void textPrice_TextChanged(object sender, EventArgs eventArgs)
         {
 
         }
     }
-
-       
-
-        }
-    
-
+}

@@ -1,4 +1,6 @@
-﻿using System;
+﻿// Copyright (c) 2026 Cass
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,199 +15,208 @@ namespace DBAccess
 {
     public class DBAccessClass
     {
-        String decryptedDBPassword;
-        SqlConnection conn;
+        String decryptedDatabasePassword;
+        SqlConnection connection;
 
-        
-        //Function to Decrypt DB Password
-
+        /// <summary>
+        /// Decrypts the database password stored in application settings using AES-256-CBC.
+        /// Inputs: none (reads DBPASSWORD, AESKEY, and IV from application settings).
+        /// </summary>
+        /// <returns>The decrypted database password as a <see cref="String"/>.</returns>
         public String decryptPassword()
         {
-            String dbpassword = System.Configuration.ConfigurationManager.AppSettings["DBPASSWORD"].ToString();
-            String key = System.Configuration.ConfigurationManager.AppSettings["AESKEY"].ToString();
-            String IV = System.Configuration.ConfigurationManager.AppSettings["IV"].ToString();
-            
-            byte[] encryptedBytes = Convert.FromBase64String(dbpassword);
+            String databasePassword = System.Configuration.ConfigurationManager.AppSettings["DBPASSWORD"].ToString();
+            String aesKey = System.Configuration.ConfigurationManager.AppSettings["AESKEY"].ToString();
+            String initializationVector = System.Configuration.ConfigurationManager.AppSettings["IV"].ToString();
 
-            AesCryptoServiceProvider aes = new AesCryptoServiceProvider();
+            byte[] encryptedBytes = Convert.FromBase64String(databasePassword);
 
-            aes.BlockSize = 128;
-            aes.KeySize = 256;
-            aes.Key = System.Text.ASCIIEncoding.ASCII.GetBytes(key);
-            aes.IV = System.Text.ASCIIEncoding.ASCII.GetBytes(IV);
-            aes.Padding = PaddingMode.PKCS7;
-            aes.Mode = CipherMode.CBC;
-            ICryptoTransform crypto = aes.CreateDecryptor(aes.Key, aes.IV);
-            byte[] decryptedbytes = crypto.TransformFinalBlock(encryptedBytes, 0, encryptedBytes.Length);
-            decryptedDBPassword = System.Text.ASCIIEncoding.ASCII.GetString(decryptedbytes);
-           
-           // checking if password is successfully decrypted
+            AesCryptoServiceProvider aesProvider = new AesCryptoServiceProvider();
 
-            Console.WriteLine(decryptedDBPassword);
+            aesProvider.BlockSize = 128;
+            aesProvider.KeySize = 256;
+            aesProvider.Key = System.Text.ASCIIEncoding.ASCII.GetBytes(aesKey);
+            aesProvider.IV = System.Text.ASCIIEncoding.ASCII.GetBytes(initializationVector);
+            aesProvider.Padding = PaddingMode.PKCS7;
+            aesProvider.Mode = CipherMode.CBC;
+            ICryptoTransform decryptor = aesProvider.CreateDecryptor(aesProvider.Key, aesProvider.IV);
+            byte[] decryptedBytes = decryptor.TransformFinalBlock(encryptedBytes, 0, encryptedBytes.Length);
+            decryptedDatabasePassword = System.Text.ASCIIEncoding.ASCII.GetString(decryptedBytes);
 
-            return decryptedDBPassword;
+            // checking if password is successfully decrypted
+            Console.WriteLine(decryptedDatabasePassword);
 
+            return decryptedDatabasePassword;
         }
 
-        // open connection
-
+        /// <summary>
+        /// Opens a SQL Server database connection using settings from application configuration.
+        /// Inputs: none (reads DBSERVER, DBNAME, and DBUSERNAME from application settings).
+        /// </summary>
+        /// <returns>None (<c>void</c>); opens the internal <see cref="SqlConnection"/>.</returns>
         public void openConnection()
         {
+            String databaseServer = System.Configuration.ConfigurationManager.AppSettings["DBSERVER"].ToString();
+            String databaseName = System.Configuration.ConfigurationManager.AppSettings["DBNAME"].ToString();
+            String databaseUsername = System.Configuration.ConfigurationManager.AppSettings["DBUSERNAME"].ToString();
 
-            String dbserver = System.Configuration.ConfigurationManager.AppSettings["DBSERVER"].ToString();
-            String dbname = System.Configuration.ConfigurationManager.AppSettings["DBNAME"].ToString();
-            String dbusername = System.Configuration.ConfigurationManager.AppSettings["DBUSERNAME"].ToString();
-            
-            String dbpassword = decryptPassword();
-            
-            Console.WriteLine("Decrypted dbpasword: "+dbpassword);
+            String databasePassword = decryptPassword();
 
-            String connectionString = "Data Source = "+dbserver+"; Initial Catalog="+dbname+"; User Id="+dbusername+"; Password="+dbpassword+";Integrated Security=false";
-           
+            Console.WriteLine("Decrypted dbpasword: " + databasePassword);
+
+            String connectionString = "Data Source = " + databaseServer + "; Initial Catalog=" + databaseName + "; User Id=" + databaseUsername + "; Password=" + databasePassword + ";Integrated Security=false";
+
             Console.WriteLine(connectionString);
 
-            conn = new SqlConnection();
-            conn.ConnectionString = connectionString;
-            conn.Open();
-
+            connection = new SqlConnection();
+            connection.ConnectionString = connectionString;
+            connection.Open();
         }
 
-        // user login
-        public SqlDataReader checkLogin(String clientusername,String clientpassword)
+        /// <summary>
+        /// Queries the users table to validate a user's login credentials.
+        /// </summary>
+        /// <param name="clientUsername">The username supplied by the client.</param>
+        /// <param name="clientPassword">The password supplied by the client.</param>
+        /// <returns>A <see cref="SqlDataReader"/> containing matching user records.</returns>
+        public SqlDataReader checkLogin(String clientUsername, String clientPassword)
         {
-            
-            String username = clientusername;
-            String password = clientpassword;
+            String username = clientUsername;
+            String password = clientPassword;
 
-            String sqlcmd = "SELECT * FROM users where username='"+username+"' and password='"+password+"'";
-            Console.WriteLine(sqlcmd);
-           
-           
-            SqlCommand cmd = new SqlCommand(sqlcmd, conn);
-           
-            /*
-            SqlDataAdapter sda = new SqlDataAdapter(cmd);
-            DataTable dt = new DataTable();
-            sda.Fill(dt);
+            String sqlQuery = "SELECT * FROM users where username='" + username + "' and password='" + password + "'";
+            Console.WriteLine(sqlQuery);
 
-           
-            int numrowsreturned = dt.Rows.Count;
-            return numrowsreturned;
-            */
+            SqlCommand sqlCommand = new SqlCommand(sqlQuery, connection);
 
-            SqlDataReader dtr = cmd.ExecuteReader();
+            SqlDataReader dataReader = sqlCommand.ExecuteReader();
 
-            return dtr;
-
+            return dataReader;
         }
-     
-        
-   
-        // User Registration
 
-        public bool RegisterUser(String clientusername, String clientpassword, String clientemailid)
+        /// <summary>
+        /// Registers a new non-admin user in the users table.
+        /// </summary>
+        /// <param name="clientUsername">The username for the new account.</param>
+        /// <param name="clientPassword">The password for the new account.</param>
+        /// <param name="clientEmailAddress">The email address for the new account.</param>
+        /// <returns><c>true</c> if the user record was inserted successfully; otherwise, <c>false</c>.</returns>
+        public bool RegisterUser(String clientUsername, String clientPassword, String clientEmailAddress)
         {
-
             bool output = false;
-            int isadmin = 0;
-            string sqlquery = "insert into users values('" + clientusername + "','" + clientpassword + "','" + clientemailid + "','" + isadmin + "')";
-            SqlCommand cmd = new SqlCommand(sqlquery, conn);
+            int isAdmin = 0;
+            string sqlQuery = "insert into users values('" + clientUsername + "','" + clientPassword + "','" + clientEmailAddress + "','" + isAdmin + "')";
+            SqlCommand sqlCommand = new SqlCommand(sqlQuery, connection);
 
             try
             {
-                cmd.ExecuteNonQuery();
+                sqlCommand.ExecuteNonQuery();
                 output = true;
-               
             }
-            catch(Exception e)
+            catch (Exception exception)
             {
-                Console.WriteLine(e);
+                Console.WriteLine(exception);
             }
 
             return output;
-
         }
-        public bool addExpenses(String addDt, String additem, String addprice,String addemail,String addTime)
-        {
 
+        /// <summary>
+        /// Inserts a new expense record into the expenses table.
+        /// </summary>
+        /// <param name="expenseDate">The date of the expense.</param>
+        /// <param name="expenseItem">The category or name of the expense item.</param>
+        /// <param name="expensePrice">The price of the expense.</param>
+        /// <param name="userEmail">The email address of the user who owns the expense.</param>
+        /// <param name="expenseTime">The time the expense was recorded.</param>
+        /// <returns><c>true</c> if the expense was inserted successfully; otherwise, <c>false</c>.</returns>
+        public bool addExpenses(String expenseDate, String expenseItem, String expensePrice, String userEmail, String expenseTime)
+        {
             bool output = false;
-            string sqlquery = "insert into expenses values('" + addemail + "','" + additem + "','" + addprice + "','" + addDt + "','" + addTime + "')";
-            SqlCommand cmd = new SqlCommand(sqlquery, conn);
+            string sqlQuery = "insert into expenses values('" + userEmail + "','" + expenseItem + "','" + expensePrice + "','" + expenseDate + "','" + expenseTime + "')";
+            SqlCommand sqlCommand = new SqlCommand(sqlQuery, connection);
 
             try
             {
-                cmd.ExecuteNonQuery();
+                sqlCommand.ExecuteNonQuery();
                 output = true;
-
             }
-            catch (Exception e)
+            catch (Exception exception)
             {
-                Console.WriteLine(e);
+                Console.WriteLine(exception);
             }
 
             return output;
-
         }
 
-        public DataTable viewExpenses(String emailid)
+        /// <summary>
+        /// Retrieves all expenses belonging to a specific user.
+        /// </summary>
+        /// <param name="emailAddress">The email address of the user whose expenses are queried.</param>
+        /// <returns>A <see cref="DataTable"/> containing the item, price, date, and time of each matching expense.</returns>
+        public DataTable viewExpenses(String emailAddress)
         {
-            
-            SqlCommand objCommand = new SqlCommand("select item, price, date,time from expenses where email='"+emailid+"'", conn);
+            SqlCommand sqlCommand = new SqlCommand("select item, price, date,time from expenses where email='" + emailAddress + "'", connection);
 
-            SqlDataReader rdr = objCommand.ExecuteReader();
+            SqlDataReader dataReader = sqlCommand.ExecuteReader();
 
-            DataTable objData = new DataTable();
+            DataTable expensesTable = new DataTable();
 
-            objData.Load(rdr);
+            expensesTable.Load(dataReader);
 
-            return objData;
+            return expensesTable;
+        }
 
-         }
-        
+        /// <summary>
+        /// Retrieves all expense records across all users.
+        /// Inputs: none.
+        /// </summary>
+        /// <returns>A <see cref="DataTable"/> containing all rows and columns from the expenses table.</returns>
         public DataTable getExpensesOfAll()
         {
-            
-            SqlCommand objCommand = new SqlCommand("select * from expenses", conn);
+            SqlCommand sqlCommand = new SqlCommand("select * from expenses", connection);
 
-            SqlDataReader rdr = objCommand.ExecuteReader();
+            SqlDataReader dataReader = sqlCommand.ExecuteReader();
 
-            DataTable objData = new DataTable();
+            DataTable expensesTable = new DataTable();
 
-            objData.Load(rdr);
+            expensesTable.Load(dataReader);
 
-            return objData;
+            return expensesTable;
+        }
 
-         }
-      
-
-        public bool clearExpenses(String emailid)
+        /// <summary>
+        /// Deletes all expense records belonging to a specific user.
+        /// </summary>
+        /// <param name="emailAddress">The email address of the user whose expenses should be deleted.</param>
+        /// <returns><c>true</c> if the delete command succeeded; otherwise, <c>false</c>.</returns>
+        public bool clearExpenses(String emailAddress)
         {
             bool output = false;
-            String sqlcmd = "DELETE FROM expenses where email='" + emailid + "'";
-            SqlCommand cmd = new SqlCommand(sqlcmd, conn);
+            String sqlQuery = "DELETE FROM expenses where email='" + emailAddress + "'";
+            SqlCommand sqlCommand = new SqlCommand(sqlQuery, connection);
 
             try
             {
-                cmd.ExecuteNonQuery();
+                sqlCommand.ExecuteNonQuery();
                 output = true;
-
             }
-            catch (Exception e)
+            catch (Exception exception)
             {
-                Console.WriteLine(e);
+                Console.WriteLine(exception);
             }
 
             return output;
-
         }
 
-
-        //close connection
+        /// <summary>
+        /// Closes the active SQL Server database connection.
+        /// Inputs: none.
+        /// </summary>
+        /// <returns>None (<c>void</c>); closes the internal <see cref="SqlConnection"/>.</returns>
         public void closeConnection()
         {
-            conn.Close();
-
+            connection.Close();
         }
-
     }
 }

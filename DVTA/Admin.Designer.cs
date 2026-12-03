@@ -1,4 +1,6 @@
-﻿namespace DVTA
+﻿// Copyright (c) 2026 Cass
+
+namespace DVTA
 {
     partial class Admin
     {
@@ -30,8 +32,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Admin));
             this.label1 = new System.Windows.Forms.Label();
-            this.btnFtp = new System.Windows.Forms.Button();
-            this.ftptext = new System.Windows.Forms.Label();
+            this.ftpBackupButton = new System.Windows.Forms.Button();
+            this.ftpStatusLabel = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -44,32 +46,32 @@
             this.label1.Text = "Welcome Admin";
             this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
-            // btnFtp
+            // ftpBackupButton
             // 
-            this.btnFtp.Location = new System.Drawing.Point(122, 125);
-            this.btnFtp.Name = "btnFtp";
-            this.btnFtp.Size = new System.Drawing.Size(179, 23);
-            this.btnFtp.TabIndex = 1;
-            this.btnFtp.Text = "Backup Data to FTP Server";
-            this.btnFtp.UseVisualStyleBackColor = true;
-            this.btnFtp.Click += new System.EventHandler(this.btnFtp_Click);
+            this.ftpBackupButton.Location = new System.Drawing.Point(122, 125);
+            this.ftpBackupButton.Name = "ftpBackupButton";
+            this.ftpBackupButton.Size = new System.Drawing.Size(179, 23);
+            this.ftpBackupButton.TabIndex = 1;
+            this.ftpBackupButton.Text = "Backup Data to FTP Server";
+            this.ftpBackupButton.UseVisualStyleBackColor = true;
+            this.ftpBackupButton.Click += new System.EventHandler(this.ftpBackupButton_Click);
             // 
-            // ftptext
+            // ftpStatusLabel
             // 
-            this.ftptext.AutoSize = true;
-            this.ftptext.Location = new System.Drawing.Point(119, 186);
-            this.ftptext.Name = "ftptext";
-            this.ftptext.Size = new System.Drawing.Size(0, 13);
-            this.ftptext.TabIndex = 2;
-            this.ftptext.Click += new System.EventHandler(this.label2_Click);
+            this.ftpStatusLabel.AutoSize = true;
+            this.ftpStatusLabel.Location = new System.Drawing.Point(119, 186);
+            this.ftpStatusLabel.Name = "ftpStatusLabel";
+            this.ftpStatusLabel.Size = new System.Drawing.Size(0, 13);
+            this.ftpStatusLabel.TabIndex = 2;
+            this.ftpStatusLabel.Click += new System.EventHandler(this.label2_Click);
             // 
             // Admin
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(410, 262);
-            this.Controls.Add(this.ftptext);
-            this.Controls.Add(this.btnFtp);
+            this.Controls.Add(this.ftpStatusLabel);
+            this.Controls.Add(this.ftpBackupButton);
             this.Controls.Add(this.label1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Admin";
@@ -84,7 +86,7 @@
         #endregion
 
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Button btnFtp;
-        private System.Windows.Forms.Label ftptext;
+        private System.Windows.Forms.Button ftpBackupButton;
+        private System.Windows.Forms.Label ftpStatusLabel;
     }
 }
