@@ -1,4 +1,6 @@
-﻿using System;
+﻿// Copyright (c) 2026 Cass
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -14,31 +16,33 @@ using ExcelLibrary.CompoundDocumentFormat;
 using ExcelLibrary.SpreadSheet;
 using ExcelLibrary;
 
-
 namespace DVTA
 {
     public partial class Main : Form
     {
-        DataTable returnvalue;
+        DataTable expensesTable;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Main"/> form and verifies the logged-in user state from the Windows Registry.
+        /// Inputs: none.
+        /// </summary>
+        /// <returns>None (constructor); initializes the form instance or redirects to <see cref="Login"/> if not logged in.</returns>
         public Main()
         {
-
             InitializeComponent();
-            string loggedInUser,loggedInValue;               
-            Microsoft.Win32.RegistryKey key;
-            key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");          
-            
-            loggedInUser= (string) key.GetValue("username", "null");
+            string loggedInUser, loggedInValue;
+            Microsoft.Win32.RegistryKey registryKey;
+            registryKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
 
-            loggedInValue =(string) key.GetValue("isLoggedIn", "null");
+            loggedInUser = (string)registryKey.GetValue("username", "null");
+
+            loggedInValue = (string)registryKey.GetValue("isLoggedIn", "null");
 
             if (loggedInUser == "null" || loggedInValue == "false")
             {
-               
                 this.Hide();
-                Login lgn = new Login();
-                lgn.ShowDialog();
+                Login loginForm = new Login();
+                loginForm.ShowDialog();
                 this.Close();
                 Application.Exit();
             }
@@ -46,125 +50,112 @@ namespace DVTA
             {
                 userLoggedIn.Text = loggedInUser;
             }
- 
-            key.Close();
-           
 
-           
-          
+            registryKey.Close();
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void Form1_Load(object sender, EventArgs eventArgs)
         {
 
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void label1_Click(object sender, EventArgs eventArgs)
         {
 
         }
 
-        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs eventArgs)
         {
 
         }
 
-        private void btnLogout_Click(object sender, EventArgs e)
+        private void logoutButton_Click(object sender, EventArgs eventArgs)
         {
-            
-            Microsoft.Win32.RegistryKey key;
-            key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
+            Microsoft.Win32.RegistryKey registryKey;
+            registryKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
 
-            key.SetValue("username", "null");
-            key.SetValue("password", "null");
-            key.SetValue("email", "null");
-            key.SetValue("isLoggedIn", "false");
-            key.Close();
-
+            registryKey.SetValue("username", "null");
+            registryKey.SetValue("password", "null");
+            registryKey.SetValue("email", "null");
+            registryKey.SetValue("isLoggedIn", "false");
+            registryKey.Close();
 
             this.Hide();
-            Login lgn = new Login();
-            lgn.ShowDialog();
+            Login loginForm = new Login();
+            loginForm.ShowDialog();
 
             return;
- 
         }
 
-        private void userLoggedIn_Click(object sender, EventArgs e)
-        {
-            
-        }
-
-        private void btnProfile_Click(object sender, EventArgs e)
-        {
-            Microsoft.Win32.RegistryKey key;
-            key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
-
-            String username = (string)key.GetValue("username",null);
-            String email = (string)key.GetValue("email", null);
-            MessageBox.Show("Username: "+username+"\n"+"Email ID: "+email);
-        }
-
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-        
-            addExpenses add = new addExpenses();
-            add.ShowDialog();
-
-
-
-        }
-
-        private void tableLayoutPanel1_Paint_1(object sender, PaintEventArgs e)
+        private void userLoggedIn_Click(object sender, EventArgs eventArgs)
         {
 
         }
 
-        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
+        private void viewProfileButton_Click(object sender, EventArgs eventArgs)
+        {
+            Microsoft.Win32.RegistryKey registryKey;
+            registryKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
+
+            String username = (string)registryKey.GetValue("username", null);
+            String email = (string)registryKey.GetValue("email", null);
+            MessageBox.Show("Username: " + username + "\n" + "Email ID: " + email);
+        }
+
+        private void addExpensesButton_Click(object sender, EventArgs eventArgs)
+        {
+            addExpenses addExpensesForm = new addExpenses();
+            addExpensesForm.ShowDialog();
+        }
+
+        private void tableLayoutPanel1_Paint_1(object sender, PaintEventArgs eventArgs)
         {
 
         }
 
-        private void btnView_Click(object sender, EventArgs e)
-        {
-            DBAccessClass db = new DBAccessClass();
-            
-            db.openConnection();
-           
-            Microsoft.Win32.RegistryKey key;
-            key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
-
-            String email = (string)key.GetValue("email", "null");
-            
-            returnvalue = db.viewExpenses(email);
-            
-            dataGridView1.DataSource = returnvalue;    
-           
-            db.closeConnection();
-
-        }
-
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void dateTimePicker1_ValueChanged(object sender, EventArgs eventArgs)
         {
 
         }
 
-        private void btnClear_Click(object sender, EventArgs e)
+        private void viewExpensesButton_Click(object sender, EventArgs eventArgs)
+        {
+            DBAccessClass databaseAccess = new DBAccessClass();
+
+            databaseAccess.openConnection();
+
+            Microsoft.Win32.RegistryKey registryKey;
+            registryKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
+
+            String email = (string)registryKey.GetValue("email", "null");
+
+            expensesTable = databaseAccess.viewExpenses(email);
+
+            dataGridView1.DataSource = expensesTable;
+
+            databaseAccess.closeConnection();
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs eventArgs)
         {
 
-            DialogResult dialog = MessageBox.Show("Do you want to clear all your expenses?", "Caution", MessageBoxButtons.YesNo);
+        }
 
-            if (dialog == DialogResult.Yes)
+        private void clearExpensesButton_Click(object sender, EventArgs eventArgs)
+        {
+            DialogResult dialogResult = MessageBox.Show("Do you want to clear all your expenses?", "Caution", MessageBoxButtons.YesNo);
+
+            if (dialogResult == DialogResult.Yes)
             {
-                DBAccessClass db = new DBAccessClass();
-                db.openConnection();
+                DBAccessClass databaseAccess = new DBAccessClass();
+                databaseAccess.openConnection();
 
-                Microsoft.Win32.RegistryKey key;
-                key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
+                Microsoft.Win32.RegistryKey registryKey;
+                registryKey = Microsoft.Win32.Registry.CurrentUser.CreateSubKey("dvta");
 
-                String email = (string)key.GetValue("email", "null");
+                String email = (string)registryKey.GetValue("email", "null");
 
-                if(db.clearExpenses(email))
+                if (databaseAccess.clearExpenses(email))
                 {
                     MessageBox.Show("Success");
                 }
@@ -173,40 +164,33 @@ namespace DVTA
                     MessageBox.Show("Failed");
                 }
 
-                db.closeConnection();
-
+                databaseAccess.closeConnection();
             }
-
             else
             {
                 Console.WriteLine("User chose not to clear the expenses");
             }
-
-
         }
 
-        private void btnExcel_Click(object sender, EventArgs e)
+        private void exportExcelButton_Click(object sender, EventArgs eventArgs)
         {
-            
-            //create new xls file
-       
-            
+            // export expenses to CSV file
             try
             {
-                string pathtodownload = Environment.GetEnvironmentVariable("USERPROFILE") + @"\" + "Downloads";
+                string downloadPath = Environment.GetEnvironmentVariable("USERPROFILE") + @"\" + "Downloads";
 
-                returnvalue.WriteToCsvFile(pathtodownload + "\\"+"expenses.csv");
+                expensesTable.WriteToCsvFile(downloadPath + "\\" + "expenses.csv");
 
                 MessageBox.Show("Success!  Check your Downloads folder");
             }
-            catch(Exception expe){
-
-               MessageBox.Show("Click View Expenses before doing this");
-               Console.WriteLine(expe);
+            catch (Exception exportException)
+            {
+                MessageBox.Show("Click View Expenses before doing this");
+                Console.WriteLine(exportException);
             }
         }
 
-        private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs e)
+        private void dataGridView1_CellContentClick_1(object sender, DataGridViewCellEventArgs eventArgs)
         {
 
         }

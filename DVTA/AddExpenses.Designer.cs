@@ -1,4 +1,6 @@
-﻿namespace DVTA
+﻿// Copyright (c) 2026 Cass
+
+namespace DVTA
 {
     partial class addExpenses
     {
@@ -36,7 +38,7 @@
             this.Date = new System.Windows.Forms.Label();
             this.textPrice = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
+            this.saveButton = new System.Windows.Forms.Button();
             this.Cancel = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
@@ -111,15 +113,15 @@
             this.label4.TabIndex = 6;
             this.label4.Text = "Add Expenses";
             // 
-            // btnSave
+            // saveButton
             // 
-            this.btnSave.Location = new System.Drawing.Point(207, 229);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(75, 23);
-            this.btnSave.TabIndex = 7;
-            this.btnSave.Text = "save";
-            this.btnSave.UseVisualStyleBackColor = true;
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
+            this.saveButton.Location = new System.Drawing.Point(207, 229);
+            this.saveButton.Name = "saveButton";
+            this.saveButton.Size = new System.Drawing.Size(75, 23);
+            this.saveButton.TabIndex = 7;
+            this.saveButton.Text = "save";
+            this.saveButton.UseVisualStyleBackColor = true;
+            this.saveButton.Click += new System.EventHandler(this.saveButton_Click);
             // 
             // Cancel
             // 
@@ -136,7 +138,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(519, 347);
             this.Controls.Add(this.Cancel);
-            this.Controls.Add(this.btnSave);
+            this.Controls.Add(this.saveButton);
             this.Controls.Add(this.label4);
             this.Controls.Add(this.textPrice);
             this.Controls.Add(this.Date);
@@ -162,7 +164,7 @@
         private System.Windows.Forms.Label Date;
         private System.Windows.Forms.TextBox textPrice;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.Button btnSave;
+        private System.Windows.Forms.Button saveButton;
         private System.Windows.Forms.Button Cancel;
     }
 }

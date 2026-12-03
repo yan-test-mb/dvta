@@ -1,4 +1,6 @@
-﻿namespace DVTA
+﻿// Copyright (c) 2026 Cass
+
+namespace DVTA
 {
     partial class Main
     {
@@ -32,13 +34,13 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Main));
             this.welcome = new System.Windows.Forms.Label();
             this.userLoggedIn = new System.Windows.Forms.Label();
-            this.btnMainLogout = new System.Windows.Forms.Button();
-            this.btnAdd = new System.Windows.Forms.Button();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnProfile = new System.Windows.Forms.Button();
+            this.logoutButton = new System.Windows.Forms.Button();
+            this.addExpensesButton = new System.Windows.Forms.Button();
+            this.viewExpensesButton = new System.Windows.Forms.Button();
+            this.clearExpensesButton = new System.Windows.Forms.Button();
+            this.viewProfileButton = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.btnExcel = new System.Windows.Forms.Button();
+            this.exportExcelButton = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -63,55 +65,55 @@
             this.userLoggedIn.TabIndex = 1;
             this.userLoggedIn.Click += new System.EventHandler(this.userLoggedIn_Click);
             // 
-            // btnMainLogout
+            // logoutButton
             // 
-            this.btnMainLogout.Location = new System.Drawing.Point(650, 25);
-            this.btnMainLogout.Name = "btnMainLogout";
-            this.btnMainLogout.Size = new System.Drawing.Size(75, 23);
-            this.btnMainLogout.TabIndex = 2;
-            this.btnMainLogout.Text = "Logout";
-            this.btnMainLogout.UseVisualStyleBackColor = true;
-            this.btnMainLogout.Click += new System.EventHandler(this.btnLogout_Click);
+            this.logoutButton.Location = new System.Drawing.Point(650, 25);
+            this.logoutButton.Name = "logoutButton";
+            this.logoutButton.Size = new System.Drawing.Size(75, 23);
+            this.logoutButton.TabIndex = 2;
+            this.logoutButton.Text = "Logout";
+            this.logoutButton.UseVisualStyleBackColor = true;
+            this.logoutButton.Click += new System.EventHandler(this.logoutButton_Click);
             // 
-            // btnAdd
+            // addExpensesButton
             // 
-            this.btnAdd.Location = new System.Drawing.Point(510, 114);
-            this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(186, 23);
-            this.btnAdd.TabIndex = 3;
-            this.btnAdd.Text = "Add  Expenses";
-            this.btnAdd.UseVisualStyleBackColor = true;
-            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+            this.addExpensesButton.Location = new System.Drawing.Point(510, 114);
+            this.addExpensesButton.Name = "addExpensesButton";
+            this.addExpensesButton.Size = new System.Drawing.Size(186, 23);
+            this.addExpensesButton.TabIndex = 3;
+            this.addExpensesButton.Text = "Add  Expenses";
+            this.addExpensesButton.UseVisualStyleBackColor = true;
+            this.addExpensesButton.Click += new System.EventHandler(this.addExpensesButton_Click);
             // 
-            // btnEdit
+            // viewExpensesButton
             // 
-            this.btnEdit.Location = new System.Drawing.Point(510, 162);
-            this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(186, 23);
-            this.btnEdit.TabIndex = 4;
-            this.btnEdit.Text = "View Expenses";
-            this.btnEdit.UseVisualStyleBackColor = true;
-            this.btnEdit.Click += new System.EventHandler(this.btnView_Click);
+            this.viewExpensesButton.Location = new System.Drawing.Point(510, 162);
+            this.viewExpensesButton.Name = "viewExpensesButton";
+            this.viewExpensesButton.Size = new System.Drawing.Size(186, 23);
+            this.viewExpensesButton.TabIndex = 4;
+            this.viewExpensesButton.Text = "View Expenses";
+            this.viewExpensesButton.UseVisualStyleBackColor = true;
+            this.viewExpensesButton.Click += new System.EventHandler(this.viewExpensesButton_Click);
             // 
-            // btnDelete
+            // clearExpensesButton
             // 
-            this.btnDelete.Location = new System.Drawing.Point(510, 215);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(186, 23);
-            this.btnDelete.TabIndex = 5;
-            this.btnDelete.Text = "Clear Expenses";
-            this.btnDelete.UseVisualStyleBackColor = true;
-            this.btnDelete.Click += new System.EventHandler(this.btnClear_Click);
+            this.clearExpensesButton.Location = new System.Drawing.Point(510, 215);
+            this.clearExpensesButton.Name = "clearExpensesButton";
+            this.clearExpensesButton.Size = new System.Drawing.Size(186, 23);
+            this.clearExpensesButton.TabIndex = 5;
+            this.clearExpensesButton.Text = "Clear Expenses";
+            this.clearExpensesButton.UseVisualStyleBackColor = true;
+            this.clearExpensesButton.Click += new System.EventHandler(this.clearExpensesButton_Click);
             // 
-            // btnProfile
+            // viewProfileButton
             // 
-            this.btnProfile.Location = new System.Drawing.Point(569, 25);
-            this.btnProfile.Name = "btnProfile";
-            this.btnProfile.Size = new System.Drawing.Size(75, 23);
-            this.btnProfile.TabIndex = 7;
-            this.btnProfile.Text = "View Profile";
-            this.btnProfile.UseVisualStyleBackColor = true;
-            this.btnProfile.Click += new System.EventHandler(this.btnProfile_Click);
+            this.viewProfileButton.Location = new System.Drawing.Point(569, 25);
+            this.viewProfileButton.Name = "viewProfileButton";
+            this.viewProfileButton.Size = new System.Drawing.Size(75, 23);
+            this.viewProfileButton.TabIndex = 7;
+            this.viewProfileButton.Text = "View Profile";
+            this.viewProfileButton.UseVisualStyleBackColor = true;
+            this.viewProfileButton.Click += new System.EventHandler(this.viewProfileButton_Click);
             // 
             // dataGridView1
             // 
@@ -131,15 +133,15 @@
             this.dataGridView1.TabIndex = 8;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick_1);
             // 
-            // btnExcel
+            // exportExcelButton
             // 
-            this.btnExcel.Location = new System.Drawing.Point(510, 265);
-            this.btnExcel.Name = "btnExcel";
-            this.btnExcel.Size = new System.Drawing.Size(186, 23);
-            this.btnExcel.TabIndex = 9;
-            this.btnExcel.Text = "Backup Data to Excel";
-            this.btnExcel.UseVisualStyleBackColor = true;
-            this.btnExcel.Click += new System.EventHandler(this.btnExcel_Click);
+            this.exportExcelButton.Location = new System.Drawing.Point(510, 265);
+            this.exportExcelButton.Name = "exportExcelButton";
+            this.exportExcelButton.Size = new System.Drawing.Size(186, 23);
+            this.exportExcelButton.TabIndex = 9;
+            this.exportExcelButton.Text = "Backup Data to Excel";
+            this.exportExcelButton.UseVisualStyleBackColor = true;
+            this.exportExcelButton.Click += new System.EventHandler(this.exportExcelButton_Click);
             // 
             // Main
             // 
@@ -147,13 +149,13 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(758, 386);
-            this.Controls.Add(this.btnExcel);
+            this.Controls.Add(this.exportExcelButton);
             this.Controls.Add(this.dataGridView1);
-            this.Controls.Add(this.btnProfile);
-            this.Controls.Add(this.btnDelete);
-            this.Controls.Add(this.btnEdit);
-            this.Controls.Add(this.btnAdd);
-            this.Controls.Add(this.btnMainLogout);
+            this.Controls.Add(this.viewProfileButton);
+            this.Controls.Add(this.clearExpensesButton);
+            this.Controls.Add(this.viewExpensesButton);
+            this.Controls.Add(this.addExpensesButton);
+            this.Controls.Add(this.logoutButton);
             this.Controls.Add(this.userLoggedIn);
             this.Controls.Add(this.welcome);
             this.ForeColor = System.Drawing.SystemColors.MenuText;
@@ -165,20 +167,18 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
-
         }
 
         #endregion
 
         private System.Windows.Forms.Label welcome;
         private System.Windows.Forms.Label userLoggedIn;
-        private System.Windows.Forms.Button btnMainLogout;
-        private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.Button btnEdit;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnProfile;
+        private System.Windows.Forms.Button logoutButton;
+        private System.Windows.Forms.Button addExpensesButton;
+        private System.Windows.Forms.Button viewExpensesButton;
+        private System.Windows.Forms.Button clearExpensesButton;
+        private System.Windows.Forms.Button viewProfileButton;
         private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Button btnExcel;
+        private System.Windows.Forms.Button exportExcelButton;
     }
 }
-
